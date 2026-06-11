@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oluwanifemi Koleosho · Software Engineer in Training</title>
+<meta name="description" content="Oluwanifemi Koleosho is a Computer Science student at the University of Windsor building at the bridge of technology and business. Seeking co-op and internship roles." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   OLUWANIFEMI KOLEOSHO · PERSONAL SITE
+   Theme: a night crossing. Deep river-blue backgrounds,
+   warm sodium-lamp amber, structural type. The signature
+   element is the suspension span drawn across the hero,
+   echoing the Windsor–Detroit bridge and the tagline.
+   ============================================================ */
+
+:root{
+  --ink:        #0a1120;   /* page background, midnight river */
+  --ink-2:      #0f1828;   /* raised surfaces */
+  --ink-3:      #141f33;   /* hover surfaces */
+  --line:       rgba(214, 226, 245, 0.10);
+  --line-soft:  rgba(214, 226, 245, 0.06);
+  --amber:      #e8a33d;   /* sodium lamp */
+  --amber-hi:   #f4bd66;
+  --amber-dim:  rgba(232, 163, 61, 0.13);
+  --text:       #e9edf4;
+  --muted:      #94a1b6;
+  --faint:      #5d6a80;
+
+  --display: "Archivo", sans-serif;
+  --body:    "Instrument Sans", sans-serif;
+  --mono:    "IBM Plex Mono", monospace;
+
+  --max: 1120px;
+  --pad: clamp(20px, 5vw, 48px);
+  --radius: 10px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection{ background: var(--amber); color: var(--ink); }
+
+a{ color: inherit; }
+
+:focus-visible{
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* ------------------------------------------------------------
+   Shared type
+   ------------------------------------------------------------ */
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::after{
+  content:"";
+  height:1px;
+  width: 56px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+.section-title{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 14px 0 0;
+}
+
+section{ padding: clamp(72px, 11vw, 130px) 0; position: relative; }
+
+/* The "span" divider between sections: a deck line with one lamp */
+.span-divider{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display:flex;
+  align-items:center;
+  gap: 0;
+}
+.span-divider .deck{ flex:1; height:1px; background: var(--line); }
+.span-divider .lamp{
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px 2px rgba(232,163,61,.45);
+  margin: 0 10px;
+}
+
+/* ------------------------------------------------------------
+   Entrance animation (IntersectionObserver adds .in)
+   ------------------------------------------------------------ */
+.reveal{
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.in{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:.08s; }
+.reveal.d2{ transition-delay:.16s; }
+.reveal.d3{ transition-delay:.24s; }
+
+/* ------------------------------------------------------------
+   Nav
+   ------------------------------------------------------------ */
+.nav{
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 17, 32, 0.72);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  height: 64px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+.brand{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 120;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: .02em;
+  text-decoration:none;
+}
+.brand em{ font-style: normal; color: var(--amber); }
+
+.nav-links{ display:flex; gap: 26px; list-style:none; }
+.nav-links a{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 0;
+  position: relative;
+  transition: color .25s ease;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:0;
+  width:100%; height:1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.nav-links a:hover{ color: var(--text); }
+.nav-links a:hover::after{ transform: scaleX(1); }
+
+.nav-toggle{ display:none; }
+
+@media (max-width: 820px){
+  .nav-links{ display:none; }
+  .nav-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor:pointer;
+  }
+  .nav.open .nav-links{
+    display:flex;
+    position:absolute;
+    top:64px; left:0; right:0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(10,17,32,.97);
+    border-bottom: 1px solid var(--line);
+    padding: 10px var(--pad) 20px;
+  }
+  .nav.open .nav-links a{ padding: 12px 0; }
+}
+
+/* ------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------ */
+.hero{
+  min-height: 100svh;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 110px;
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before{
+  /* faint glow rising from the river line */
+  content:"";
+  position:absolute;
+  left:50%; bottom:-12%;
+  width: 130%; height: 55%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center bottom, rgba(232,163,61,.10), transparent 65%);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.hero-eyebrow .dot{ color: var(--amber); }
+
+.hero h1{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 115;
+  font-weight: 850;
+  font-size: clamp(44px, 8.6vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin: 26px 0 0;
+  text-wrap: balance;
+}
+.hero h1 .last{ color: var(--amber); }
+
+.hero-tagline{
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--muted);
+}
+.hero-tagline strong{ color: var(--text); font-weight: 600; }
+
+.hero-cta{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), background .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease;
+  cursor: pointer;
+}
+.btn:hover{ transform: translateY(-2px); }
+.btn:active{ transform: translateY(0); }
+
+.btn-primary{
+  background: var(--amber);
+  color: #20150a;
+}
+.btn-primary:hover{
+  background: var(--amber-hi);
+  box-shadow: 0 8px 28px rgba(232,163,61,.28);
+}
+.btn-ghost{
+  border-color: var(--line);
+  color: var(--text);
+  background: transparent;
+}
+.btn-ghost:hover{
+  border-color: var(--amber);
+  background: var(--amber-dim);
+}
+
+/* The signature: a suspension span across the bottom of the hero */
+.hero-bridge{
+  margin-top: clamp(48px, 8vh, 90px);
+  width: 100%;
+  display:block;
+}
+.hero-bridge svg{ width:100%; height:auto; display:block; }
+.bridge-cable, .bridge-deck, .bridge-tower, .bridge-hanger{
+  fill: none;
+  stroke-linecap: round;
+}
+.bridge-deck{ stroke: rgba(214,226,245,.35); stroke-width: 1.6; }
+.bridge-tower{ stroke: rgba(214,226,245,.5); stroke-width: 2; }
+.bridge-cable{ stroke: var(--amber); stroke-width: 1.4; opacity:.9; }
+.bridge-hanger{ stroke: rgba(232,163,61,.35); stroke-width: 1; }
+.bridge-lamp{
+  fill: var(--amber-hi);
+  animation: lampGlow 3.4s ease-in-out infinite;
+}
+.bridge-lamp:nth-of-type(2n){ animation-delay: 1.1s; }
+.bridge-lamp:nth-of-type(3n){ animation-delay: 2.2s; }
+@keyframes lampGlow{
+  0%,100%{ opacity:.45; }
+  50%{ opacity:1; }
+}
+
+/* draw-in on load */
+.bridge-draw{
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: drawIn 2.2s ease forwards;
+}
+.bridge-draw.slow{ animation-duration: 2.8s; animation-delay:.3s; }
+@keyframes drawIn{ to{ stroke-dashoffset: 0; } }
+
+/* ------------------------------------------------------------
+   About
+   ------------------------------------------------------------ */
+.about-grid{
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  gap: clamp(36px, 6vw, 72px);
+  margin-top: 48px;
+  align-items: start;
+}
+@media (max-width: 860px){
+  .about-grid{ grid-template-columns: 1fr; }
+}
+
+/* ===========================================================
+   REPLACE: HEADSHOT GOES HERE
+   Swap the inner <div class="headshot-placeholder"> for your
+   own <img src="headshot.jpg" alt="Oluwanifemi Koleosho">.
+   The frame (.headshot) controls size and crop, so any image
+   you drop in will fit the same 4:5 portrait area.
+   =========================================================== */
+.headshot{
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  position: relative;
+}
+.headshot img{
+  width:100%; height:100%;
+  object-fit: cover;
+  display:block;
+}
+.headshot-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  gap: 12px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(135deg, rgba(232,163,61,.05), transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(214,226,245,.025) 14px 15px);
+}
+.headshot-placeholder svg{ opacity:.5; }
+
+.headshot-caption{
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display:flex;
+  justify-content: space-between;
+}
+
+.about-body p{ color: var(--muted); margin-bottom: 18px; max-width: 62ch; }
+.about-body p strong{ color: var(--text); font-weight:600; }
+
+.facts{
+  margin-top: 34px;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow:hidden;
+}
+@media (max-width: 640px){
+  .facts{ grid-template-columns: 1fr; }
+}
+.fact{
+  background: var(--ink-2);
+  padding: 22px 24px;
+}
+.fact h3{
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.fact p{ font-size: 15px; color: var(--muted); margin:0; }
+.fact p b{ color: var(--text); font-weight: 600; }
+.fact.edu{ grid-column: 1 / -1; }
+.fact:last-child{ grid-column: 1 / -1; }
+
+/* ------------------------------------------------------------
+   Experience timeline
+   ------------------------------------------------------------ */
+.timeline{
+  margin-top: 56px;
+  position: relative;
+  padding-left: 34px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 6px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--amber) 0, var(--line) 120px, var(--line) 100%);
+}
+.t-item{
+  position: relative;
+  padding-bottom: 52px;
+}
+.t-item:last-child{ padding-bottom: 0; }
+.t-item::before{
+  content:"";
+  position:absolute;
+  left: -34px; top: 7px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 0 4px var(--ink), 0 0 12px rgba(232,163,61,.5);
+}
+.t-date{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.t-item h3{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 108;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 25px);
+  margin: 8px 0 4px;
+  line-height: 1.2;
+}
+.t-org{
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.t-item ul{
+  margin-top: 14px;
+  list-style: none;
+}
+.t-item li{
+  color: var(--muted);
+  font-size: 15.5px;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+  max-width: 66ch;
+}
+.t-item li::before{
+  content:"";
+  position:absolute;
+  left:0; top: 10px;
+  width: 8px; height: 1px;
+  background: var(--amber);
+}
+.t-item li b{ color: var(--text); font-weight: 600; }
+
+/* ------------------------------------------------------------
+   Projects
+   ------------------------------------------------------------ */
+.projects-grid{
+  margin-top: 56px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1000px){ .projects-grid{ grid-template-columns: 1fr; max-width: 620px; } }
+
+.project-card{
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction: column;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .3s ease;
+}
+.project-card:hover{
+  transform: translateY(-5px);
+  border-color: rgba(232,163,61,.4);
+  box-shadow: 0 18px 44px rgba(0,0,0,.4);
+}
+
+/* -----------------------------------------------------------
+   PROJECT VISUAL AREA · shared frame
+   Every card's media lives inside <div class="project-visual">.
+   The frame is a fixed 16:10 aspect ratio on every card, so a
+   swapped-in <img>, <video>, <canvas>, or animation will fit
+   identically across all three cards. To swap: delete the
+   placeholder element inside .project-visual and drop your
+   media in. Example:
+     <div class="project-visual">
+       <img src="docubridge-demo.gif" alt="DocuBridge demo">
+     </div>
+   ----------------------------------------------------------- */
+.project-visual{
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.project-visual > img,
+.project-visual > video,
+.project-visual > canvas,
+.project-visual > iframe{
+  width:100%; height:100%;
+  object-fit: cover;
+  display:block;
+  border: 0;
+}
+
+.ph{
+  position:absolute; inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Project label inside the visual: reads as a corner mark,
+   part of the composition rather than a placeholder tag */
+.viz-label{
+  position:absolute;
+  bottom:14px; left:16px;
+  font-family: var(--display);
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: .5;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  transition: opacity .3s ease;
+}
+.viz-label::before{
+  content:"";
+  width: 14px; height: 1px;
+  background: var(--amber);
+}
+.project-card:hover .viz-label{ opacity: .85; }
+
+/* placeholder 1: DocuBridge, English pane translating to French */
+.ph-docu{ gap: 18px; }
+.ph-docu .pane{
+  width: 116px; height: 118px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 13px;
+  display:flex;
+  flex-direction:column;
+  gap: 9px;
+  background: var(--ink-2);
+}
+.ph-docu .lang{
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--faint);
+  margin-bottom: 2px;
+}
+.ph-docu .word{
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--muted);
+  opacity: .32;
+  white-space: nowrap;
+  animation: wordSync 5.4s ease-in-out infinite;
+}
+/* English side leads, French side follows a beat later,
+   echoing the live translation flow */
+.ph-docu .pane.en .word:nth-of-type(1){ animation-delay: 0s; }
+.ph-docu .pane.en .word:nth-of-type(2){ animation-delay: 1.8s; }
+.ph-docu .pane.en .word:nth-of-type(3){ animation-delay: 3.6s; }
+.ph-docu .pane.fr .word:nth-of-type(1){ animation-delay: .6s; }
+.ph-docu .pane.fr .word:nth-of-type(2){ animation-delay: 2.4s; }
+.ph-docu .pane.fr .word:nth-of-type(3){ animation-delay: 4.2s; }
+@keyframes wordSync{
+  0%, 100%{ opacity:.32; color: var(--muted); }
+  9%, 26%{ opacity:1; color: var(--amber); }
+  40%{ opacity:.32; color: var(--muted); }
+}
+.ph-docu .link-pulse{
+  width: 34px; height: 1px;
+  background: var(--amber);
+  position: relative;
+  opacity:.6;
+}
+.ph-docu .link-pulse::after{
+  content:"";
+  position:absolute;
+  top:-2.5px; left:0;
+  width:6px; height:6px;
+  border-radius:50%;
+  background: var(--amber-hi);
+  animation: packet 1.6s linear infinite;
+}
+@keyframes packet{
+  0%{ left:0; opacity:1; }
+  90%{ left: calc(100% - 6px); opacity:1; }
+  100%{ left: calc(100% - 6px); opacity:0; }
+}
+
+/* placeholder 2: Voice assistant waveform */
+.ph-voice{ gap: 5px; }
+.ph-voice span{
+  width: 5px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--amber);
+  animation: wave 1.3s ease-in-out infinite;
+  opacity:.85;
+}
+.ph-voice span:nth-child(1){ animation-delay: 0s; }
+.ph-voice span:nth-child(2){ animation-delay: .12s; }
+.ph-voice span:nth-child(3){ animation-delay: .24s; }
+.ph-voice span:nth-child(4){ animation-delay: .36s; }
+.ph-voice span:nth-child(5){ animation-delay: .48s; }
+.ph-voice span:nth-child(6){ animation-delay: .6s; }
+.ph-voice span:nth-child(7){ animation-delay: .72s; }
+.ph-voice span:nth-child(8){ animation-delay: .84s; }
+.ph-voice span:nth-child(9){ animation-delay: .96s; }
+@keyframes wave{
+  0%,100%{ transform: scaleY(.4); }
+  50%{ transform: scaleY(2.6); }
+}
+
+/* placeholder 3: LMS role grid */
+.ph-lms{ }
+.ph-lms .grid{
+  display:grid;
+  grid-template-columns: repeat(4, 26px);
+  gap: 8px;
+}
+.ph-lms .cell{
+  width:26px; height:26px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  animation: cellAuth 3.2s ease-in-out infinite;
+}
+.ph-lms .cell:nth-child(1){ animation-delay:0s }
+.ph-lms .cell:nth-child(2){ animation-delay:.25s }
+.ph-lms .cell:nth-child(3){ animation-delay:.5s }
+.ph-lms .cell:nth-child(4){ animation-delay:.75s }
+.ph-lms .cell:nth-child(5){ animation-delay:1s }
+.ph-lms .cell:nth-child(6){ animation-delay:1.25s }
+.ph-lms .cell:nth-child(7){ animation-delay:1.5s }
+.ph-lms .cell:nth-child(8){ animation-delay:1.75s }
+.ph-lms .cell:nth-child(9){ animation-delay:2s }
+.ph-lms .cell:nth-child(10){ animation-delay:2.25s }
+.ph-lms .cell:nth-child(11){ animation-delay:2.5s }
+.ph-lms .cell:nth-child(12){ animation-delay:2.75s }
+@keyframes cellAuth{
+  0%,100%{ background: var(--ink-2); border-color: var(--line); }
+  50%{ background: var(--amber-dim); border-color: rgba(232,163,61,.55); }
+}
+
+.project-body{
+  padding: 16px 24px 26px;
+  display:flex;
+  flex-direction: column;
+  flex: 1;
+}
+.project-date{
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.project-body h3{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 110;
+  font-weight: 750;
+  font-size: 22px;
+  margin: 4px 0 10px;
+}
+.project-body p{
+  font-size: 15px;
+  color: var(--muted);
+  flex: 1;
+}
+.project-body p b{ color: var(--text); font-weight: 600; }
+
+.tech{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+.tech span{
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px 11px;
+  background: var(--ink);
+}
+
+.project-links{
+  margin-top: 18px;
+  display:flex;
+  gap: 18px;
+}
+.text-link{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-decoration: none;
+  display:inline-flex;
+  align-items:center;
+  gap: 7px;
+  transition: color .2s ease, gap .25s cubic-bezier(.2,.7,.2,1);
+}
+.text-link:hover{ color: var(--amber-hi); gap: 11px; }
+
+/* ------------------------------------------------------------
+   Resume
+   ------------------------------------------------------------ */
+.resume-panel{
+  margin-top: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(232,163,61,.07), transparent 50%),
+    var(--ink-2);
+  padding: clamp(32px, 5vw, 56px);
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.resume-panel h3{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 110;
+  font-weight: 750;
+  font-size: clamp(22px, 3vw, 30px);
+  margin-bottom: 8px;
+}
+.resume-panel p{ color: var(--muted); max-width: 46ch; }
+.resume-actions{ display:flex; gap: 14px; flex-wrap: wrap; }
+
+/* ------------------------------------------------------------
+   Contact
+   ------------------------------------------------------------ */
+.contact{
+  text-align: left;
+  padding-bottom: clamp(60px, 9vw, 110px);
+}
+.contact h2.big{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 115;
+  font-weight: 850;
+  font-size: clamp(36px, 6.4vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin-top: 18px;
+  max-width: 14ch;
+}
+.contact h2.big em{
+  font-style: normal;
+  color: var(--amber);
+}
+.contact-links{
+  margin-top: 44px;
+  display:flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.contact-row{
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background .25s ease, padding-left .25s cubic-bezier(.2,.7,.2,1);
+}
+.contact-row:hover{
+  background: var(--amber-dim);
+  padding-left: 16px;
+}
+.contact-row .label{
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  min-width: 90px;
+}
+.contact-row .value{
+  font-family: var(--display);
+  font-variation-settings: "wdth" 106;
+  font-weight: 650;
+  font-size: clamp(16px, 2.6vw, 22px);
+  color: var(--text);
+  flex: 1;
+  word-break: break-word;
+}
+.contact-row .arrow{
+  color: var(--amber);
+  font-size: 18px;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.contact-row:hover .arrow{ transform: translate(4px, -2px); }
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+footer{
+  border-top: 1px solid var(--line-soft);
+  padding: 26px 0 34px;
+}
+.footer-inner{
+  max-width: var(--max);
+  margin:0 auto;
+  padding: 0 var(--pad);
+  display:flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--faint);
+}
+
+/* ------------------------------------------------------------
+   Custom cursor: a hollow star with a sodium-lamp glow.
+   Only active on devices with a real pointer (see the JS,
+   which checks hover + fine pointer before enabling it).
+   ------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine){
+  body.star-cursor,
+  body.star-cursor *{
+    cursor: none !important;
+  }
+}
+
+.cursor-star{
+  position: fixed;
+  top: 0; left: 0;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;   /* center the star on the pointer */
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity .25s ease;
+  will-change: transform;
+}
+.cursor-star .star-inner{
+  width: 100%; height: 100%;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.cursor-star svg{
+  display: block;
+  width: 100%; height: 100%;
+  overflow: visible;
+}
+.cursor-star path{
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(232, 163, 61, .55));
+  transition: stroke .25s ease, filter .25s ease;
+}
+/* Hover state over links, buttons, and project cards:
+   the star grows a touch and the glow warms up */
+.cursor-star.is-hover .star-inner{
+  transform: scale(1.4);
+}
+.cursor-star.is-hover path{
+  stroke: var(--amber-hi);
+  filter: drop-shadow(0 0 9px rgba(232, 163, 61, .85));
+}
+
+/* ------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .bridge-draw{ animation:none; stroke-dashoffset:0; }
+  .bridge-lamp, .ph-docu .word, .ph-docu .link-pulse::after,
+  .ph-voice span, .ph-lms .cell{ animation:none; }
+  *{ transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">OLUWANIFEMI<em>.K</em></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-eyebrow reveal in">
+      <span>42.3°N&nbsp;83.0°W</span>
+      <span class="dot">·</span>
+      <span>Windsor, Ontario</span>
+      <span class="dot">·</span>
+      <span>Open to co-op &amp; internships</span>
+    </p>
+    <h1 class="reveal in d1">Oluwanifemi<br><span class="last">Koleosho</span></h1>
+    <p class="hero-tagline reveal in d2">
+      Computer Science student at the University of Windsor, building at
+      <strong>the bridge of technology and business</strong>. Strong code on one side,
+      real impact on the other.
+    </p>
+    <div class="hero-cta reveal in d3">
+      <!-- REPLACE: point this at your resume PDF (see Resume section note below) -->
+      <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- Signature element: the night span. Cables draw in on load,
+       deck lamps glow. Decorative only, hidden from screen readers. -->
+  <div class="hero-bridge" aria-hidden="true">
+    <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <!-- deck -->
+      <path class="bridge-deck bridge-draw" d="M0 150 H1200"/>
+      <!-- towers -->
+      <path class="bridge-tower bridge-draw" d="M330 150 V38 M870 150 V38"/>
+      <path class="bridge-tower bridge-draw" d="M322 70 H338 M862 70 H878"/>
+      <!-- main cables -->
+      <path class="bridge-cable bridge-draw slow" d="M0 64 Q 165 150 330 42"/>
+      <path class="bridge-cable bridge-draw slow" d="M330 42 Q 600 168 870 42"/>
+      <path class="bridge-cable bridge-draw slow" d="M870 42 Q 1035 150 1200 64"/>
+      <!-- hangers -->
+      <path class="bridge-hanger" d="M420 86 V150 M510 116 V150 M600 128 V150 M690 116 V150 M780 86 V150"/>
+      <path class="bridge-hanger" d="M120 96 V150 M210 116 V150 M990 116 V150 M1080 96 V150"/>
+      <!-- deck lamps -->
+      <circle class="bridge-lamp" cx="120" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="280" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="440" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="600" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="760" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="920" cy="146" r="2.4"/>
+      <circle class="bridge-lamp" cx="1080" cy="146" r="2.4"/>
+      <!-- river reflection -->
+      <path d="M0 168 H1200 M0 182 H1200" stroke="rgba(232,163,61,.08)" stroke-width="6" stroke-dasharray="14 26"/>
+    </svg>
+  </div>
+</header>
+
+<div class="span-divider" aria-hidden="true"><span class="deck"></span><span class="lamp"></span><span class="deck"></span></div>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 · About</p>
+    <h2 class="section-title reveal d1">Built on both sides of the river</h2>
+
+    <div class="about-grid">
+      <div class="reveal d1">
+        <!-- ===========================================================
+             REPLACE: HEADSHOT GOES HERE
+             Delete the <div class="headshot-placeholder"> block below
+             and uncomment the <img> line with your photo's filename.
+             The frame keeps a 4:5 crop so any portrait fits cleanly.
+             =========================================================== -->
+        <div class="headshot">
+          <!-- <img src="headshot.jpg" alt="Oluwanifemi Koleosho"> -->
+          <div class="headshot-placeholder">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+            <span>Headshot here</span>
+          </div>
+        </div>
+        <p class="headshot-caption"><span>Windsor, ON</span><span>EST / UTC-5</span></p>
+      </div>
+
+      <div class="about-body reveal d2">
+        <p>
+          Oluwanifemi Koleosho is a Computer Science student specializing in Software
+          Engineering at the University of Windsor, building toward a career where
+          <strong>strong code meets real business impact</strong>.
+        </p>
+        <p>
+          He currently works as a Digital Projects and Communications Assistant with the
+          Office of the Vice-President, Research and Innovation, blending technical
+          execution with digital strategy and user experience research. From real-time
+          multilingual editors to AI voice assistants, his projects reflect a builder who
+          cares as much about how something works as how it serves the people using it.
+        </p>
+        <p>
+          He is actively seeking co-op and internship opportunities where he can grow as
+          an engineer living at the bridge of technology and business.
+        </p>
+
+        <div class="facts">
+          <div class="fact edu">
+            <h3>Education</h3>
+            <p>
+              <b>BSc Honours, Computer Science · Software Engineering Specialization (Co-op)</b><br>
+              University of Windsor · Sep 2024 to Aug 2028
+            </p>
+          </div>
+          <div class="fact">
+            <h3>Languages</h3>
+            <p>Java · C · PHP · Python · HTML · CSS · MySQL</p>
+          </div>
+          <div class="fact">
+            <h3>Tools &amp; platforms</h3>
+            <p>VS Code · IntelliJ IDEA · Eclipse · Android Studio · GitHub · Maven · MS Office</p>
+          </div>
+          <div class="fact">
+            <h3>Operating systems</h3>
+            <p>Windows · macOS · Linux</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="span-divider" aria-hidden="true"><span class="deck"></span><span class="lamp"></span><span class="deck"></span></div>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 · Experience</p>
+    <h2 class="section-title reveal d1">Where the work happens</h2>
+
+    <div class="timeline">
+      <article class="t-item reveal">
+        <p class="t-date">Summer 2026 start</p>
+        <h3>Digital Projects &amp; Communications Assistant</h3>
+        <p class="t-org">Office of the Vice-President, Research and Innovation · University of Windsor</p>
+        <ul>
+          <li>Contributes to digital initiatives and communications projects across the office.</li>
+          <li>Works across <b>digital content development, UX research, and stakeholder communications</b>.</li>
+        </ul>
+      </article>
+
+      <article class="t-item reveal">
+        <p class="t-date">Dec 2025 to Present</p>
+        <h3>Outreach Coordinator</h3>
+        <p class="t-org">Black Students in Computer Science · Windsor, ON</p>
+        <ul>
+          <li>Led outreach including a <b>Git and GitHub workshop</b> and a careers panel, increasing workshop attendance by <b>35%</b> and broadening participation among Black computer science students.</li>
+          <li>Coordinated communications between club executives and the student body.</li>
+        </ul>
+      </article>
+
+      <article class="t-item reveal">
+        <p class="t-date">Jun 2025 to Aug 2025</p>
+        <h3>Archivist</h3>
+        <p class="t-org">CK Black Historical Society &amp; Black Mecca Museum · Chatham-Kent, ON</p>
+        <ul>
+          <li>Digitized historical records for <b>40+ Black families</b> connected to the Underground Railroad in the Chatham-Kent region.</li>
+          <li>Verified data accuracy and improved record accessibility and retrieval time.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="span-divider" aria-hidden="true"><span class="deck"></span><span class="lamp"></span><span class="deck"></span></div>
+
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 · Projects</p>
+    <h2 class="section-title reveal d1">Things that work, and matter</h2>
+
+    <div class="projects-grid">
+
+      <!-- ················ PROJECT: DOCUBRIDGE ················ -->
+      <article class="project-card reveal">
+        <div class="project-visual">
+          <!-- =====================================================
+               REPLACE: DocuBridge project visual goes here.
+               Delete this .ph block and drop in your own media, e.g.
+               <img src="docubridge.gif" alt="DocuBridge demo">
+               The 16:10 frame stays fixed, so it will fit cleanly.
+               ===================================================== -->
+          <div class="ph ph-docu" aria-hidden="true">
+            <div class="pane en">
+              <span class="lang">EN</span>
+              <div class="word">Hello</div>
+              <div class="word">Welcome</div>
+              <div class="word">Live edits</div>
+            </div>
+            <div class="link-pulse"></div>
+            <div class="pane fr">
+              <span class="lang">FR</span>
+              <div class="word">Bonjour</div>
+              <div class="word">Bienvenue</div>
+              <div class="word">En direct</div>
+            </div>
+          </div>
+          <!-- Project label: stays in place even after you swap the placeholder for your own media -->
+          <span class="viz-label">DocuBridge</span>
+        </div>
+        <div class="project-body">
+          <p class="project-date">Jan 2026 to Mar 2026</p>
+          <h3>DocuBridge</h3>
+          <p>
+            A real-time <b>multilingual document editor</b> supporting multi-user editing
+            across networks with WebSocket delta synchronization and ngrok TCP tunneling.
+            Built toolbar features including strikethrough, headers, and a translation
+            menu while managing the Git workflow for a 4-person team.
+          </p>
+          <div class="tech">
+            <span>JavaFX</span><span>Java WebSocket</span><span>Quill.js</span>
+            <span>Azure SQL</span><span>Azure Translator</span><span>Maven</span>
+          </div>
+          <div class="project-links">
+            <a class="text-link" href="https://github.com/KoleoshoNifemi/DocuBridge-" target="_blank" rel="noopener">GitHub <span>→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ················ PROJECT: VISUAL VOICE ASSISTANT ················ -->
+      <article class="project-card reveal d1">
+        <div class="project-visual">
+          <!-- =====================================================
+               REPLACE: Visual Voice Assistant project visual goes here.
+               Delete this .ph block and drop in your own media, e.g.
+               <video src="voice-assistant.mp4" autoplay muted loop></video>
+               The 16:10 frame stays fixed, so it will fit cleanly.
+               ===================================================== -->
+          <div class="ph ph-voice" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <!-- Project label: stays in place even after you swap the placeholder for your own media -->
+          <span class="viz-label">VVA</span>
+        </div>
+        <div class="project-body">
+          <p class="project-date">Oct 2025 to Present</p>
+          <h3>Visual Voice Assistant</h3>
+          <p>
+            An interactive <b>AI voice assistant</b> handling real-time audio processing.
+            Cut response latency by about <b>35%</b> through optimized callback handling
+            and reduced prototype time by about <b>40%</b> through modular design.
+          </p>
+          <div class="tech">
+            <span>Python</span><span>ElevenLabs Conversational API</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ················ PROJECT: LEARNING MANAGEMENT SYSTEM ················ -->
+      <article class="project-card reveal d2">
+        <div class="project-visual">
+          <!-- =====================================================
+               REPLACE: Learning Management System project visual goes here.
+               Delete this .ph block and drop in your own media, e.g.
+               <img src="lms-screens.png" alt="LMS dashboard">
+               The 16:10 frame stays fixed, so it will fit cleanly.
+               ===================================================== -->
+          <div class="ph ph-lms" aria-hidden="true">
+            <div class="grid">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+          <!-- Project label: stays in place even after you swap the placeholder for your own media -->
+          <span class="viz-label">LMS</span>
+        </div>
+        <div class="project-body">
+          <p class="project-date">Jun 2025 to Oct 2025</p>
+          <h3>Learning Management System</h3>
+          <p>
+            A full-stack LMS supporting <b>3 user roles and 15 core features</b>, with
+            role-based access control for admins, instructors, and students, registration
+            and login, and layered validation that reduced unauthorized access risk by <b>90%</b>.
+          </p>
+          <div class="tech">
+            <span>MySQL</span><span>HTML</span><span>CSS</span><span>Git</span>
+          </div>
+          <div class="project-links">
+            <a class="text-link" href="https://github.com/KoleoshoNifemi/LMS" target="_blank" rel="noopener">GitHub <span>→</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="span-divider" aria-hidden="true"><span class="deck"></span><span class="lamp"></span><span class="deck"></span></div>
+
+<!-- ==================== RESUME ==================== -->
+<section id="resume">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 · Resume</p>
+    <h2 class="section-title reveal d1">The one-page version</h2>
+
+    <!-- =====================================================
+         REPLACE: RESUME PDF GOES HERE.
+         Put your PDF next to this file as "resume.pdf", or
+         update both href values below to its filename/path.
+         "View" opens it in a new tab; "Download" saves it.
+         ===================================================== -->
+    <div class="resume-panel reveal d1">
+      <div>
+        <h3>Everything above, formatted for hiring</h3>
+        <p>Education, experience, and projects. Updated for the 2026 co-op cycle.</p>
+      </div>
+      <div class="resume-actions">
+        <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn btn-ghost" href="resume.pdf" download="Oluwanifemi-Koleosho-Resume.pdf">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="span-divider" aria-hidden="true"><span class="deck"></span><span class="lamp"></span><span class="deck"></span></div>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 · Contact</p>
+    <h2 class="big reveal d1">Let's build the <em>next span.</em></h2>
+
+    <div class="contact-links reveal d2">
+      <a class="contact-row" href="mailto:oluwanifemikoleosho@gmail.com">
+        <span class="label">Email</span>
+        <span class="value">oluwanifemikoleosho@gmail.com</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/oluwanifemi-koleosho-b57059327/" target="_blank" rel="noopener">
+        <span class="label">LinkedIn</span>
+        <span class="value">oluwanifemi-koleosho</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="contact-row" href="https://github.com/KoleoshoNifemi" target="_blank" rel="noopener">
+        <span class="label">GitHub</span>
+        <span class="value">KoleoshoNifemi</span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Oluwanifemi Koleosho</span>
+    <span>Windsor, ON · At the bridge of technology and business</span>
+  </div>
+</footer>
+
+<script>
+// Entrance animations on scroll
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  if (reduce || !('IntersectionObserver' in window)){
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+// Mobile nav toggle
+(function(){
+  const nav = document.getElementById('nav');
+  const btn = document.getElementById('navToggle');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  // Close the menu after picking a section
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Menu';
+    });
+  });
+})();
+// Custom star cursor: eased trailing follow, glow on hover.
+// Enabled only for mouse-style pointers; touch devices keep
+// their normal behavior with no custom cursor at all.
+(function(){
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer) return;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.body.classList.add('star-cursor');
+
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor-star';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML =
+    '<div class="star-inner">' +
+      '<svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M13 2 L15.7 9.28 L23.46 9.6 L17.37 14.42 L19.47 21.9 L13 17.6 L6.53 21.9 L8.63 14.42 L2.54 9.6 L10.3 9.28 Z"/>' +
+      '</svg>' +
+    '</div>';
+  document.body.appendChild(cursor);
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let x = targetX;
+  let y = targetY;
+  let visible = false;
+
+  // How quickly the star catches up to the pointer (0 to 1).
+  // Lower = lazier trail. With reduced motion, it snaps 1:1.
+  const ease = reduce ? 1 : 0.16;
+
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!visible){
+      // Jump straight to the pointer the first time so the
+      // star doesn't glide in from the middle of the screen
+      x = targetX; y = targetY;
+      visible = true;
+      cursor.style.opacity = '1';
+    }
+  });
+
+  // Hide the star when the pointer leaves the page
+  document.addEventListener('mouseleave', () => {
+    visible = false;
+    cursor.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    if (visible) cursor.style.opacity = '1';
+  });
+
+  // Grow + brighten over interactive elements
+  const HOVER_TARGETS = 'a, button, .project-card';
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(HOVER_TARGETS)) cursor.classList.add('is-hover');
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest(HOVER_TARGETS) && !(e.relatedTarget && e.relatedTarget.closest(HOVER_TARGETS))){
+      cursor.classList.remove('is-hover');
+    }
+  });
+
+  function frame(){
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
